@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/paperless-wedding-invitations"
       eyebrow='Paperless Wedding Invitations'
       title='Paperless wedding invitations with less waste and more control'
       intro='Skip printing delays and mailing stress with a custom paperless wedding invitation that includes RSVP, maps, music, and guest photo collection.'

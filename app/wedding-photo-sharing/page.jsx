@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/wedding-photo-sharing"
       eyebrow='Wedding Photo Sharing'
       title='Wedding photo sharing without scattered group chats'
       intro='Collect candid wedding photos and videos from every guest in one private gallery, using the Guest Photo QR, a one-time $49.'

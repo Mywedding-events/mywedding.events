@@ -4,10 +4,12 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 export const metadata = {
-  title: 'Digital Invitation with RSVP: Custom Design for $99',
+  title: 'Digital Wedding Invitation with RSVP in Lebanon: $99',
   description:
-    'A beautifully crafted digital invitation tailored to your occasion, weddings, engagements, Kateb Kteb, baptisms, birthdays, Awwal Erbene and more. Unlimited invitees, RSVP management, custom guest links, location & map, and music, one-time $99. Add the Guest Photo QR for $49.',
+    'A custom digital wedding invitation with RSVP, guest links, map and music, shared on WhatsApp. For weddings, engagements and Kateb Kteb in Lebanon. One-time $99, unlimited guests.',
   keywords: [
+    'digital wedding invitation Lebanon',
+    'wedding invitation with RSVP Lebanon',
     'digital invitation',
     'digital invitations',
     'online invitation',
@@ -28,8 +30,8 @@ export const metadata = {
     images: [
       {
         url: '/images/digital-wedding-invitation-phone-mockup.png',
-        width: 1200,
-        height: 630,
+        width: 1072,
+        height: 1467,
         alt: 'A digital invitation shown on a phone held in hand',
       },
     ],
@@ -52,6 +54,10 @@ const invitationFaqs = [
   {
     question: 'How much does a digital invitation cost?',
     answer: 'One-time $99. There are no subscriptions and no per-guest charges, no matter how many people you invite.',
+  },
+  {
+    question: 'Do you serve couples in Lebanon?',
+    answer: 'Yes. We design digital wedding invitations with RSVP for couples in Lebanon and the Lebanese diaspora. Invitations are shared on WhatsApp and the wording can be in English, Arabic or both.',
   },
   {
     question: 'Can I invite unlimited guests?',
@@ -95,6 +101,7 @@ const invitationJsonLd = {
     availability: 'https://schema.org/InStock',
     url: 'https://mywedding.events/digital-wedding-invitation',
     priceValidUntil: '2099-12-31',
+    eligibleRegion: { '@type': 'Country', name: 'Lebanon' },
   },
 };
 

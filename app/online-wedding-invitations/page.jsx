@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/online-wedding-invitations"
       eyebrow='Online Wedding Invitations'
       title='Online wedding invitations that feel personal'
       intro='Send a beautiful online wedding invitation guests can open anywhere, with RSVP tracking, venue details, and a polished experience from the first tap to the final reply.'

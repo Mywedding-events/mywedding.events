@@ -2,7 +2,7 @@ import '../landing.css';
 import SeoLandingPage from '@/components/SeoLandingPage';
 
 export const metadata = {
-  title: 'A wedding RSVP website without the complicated setup',
+  title: 'Wedding RSVP Website for Weddings in Lebanon',
   description: 'Collect replies, plus-one details, and guest confirmations through a custom digital invitation built around your wedding day.',
   alternates: { canonical: '/wedding-rsvp-website' },
   openGraph: {
@@ -52,6 +52,7 @@ const sections = [
 ];
 
 const faqs = [
+  { question: 'Can guests in Lebanon and abroad RSVP on WhatsApp?', answer: 'Yes. Share the invitation link on WhatsApp and every guest, whether in Lebanon or abroad, can open it and RSVP from their phone with nothing to install.' },
   { question: 'How do guests RSVP?', answer: 'Each guest opens their personalized invitation link and confirms in a couple of taps, including their plus-one and answers to any questions you set, like meal choice.' },
   { question: 'Do guests need an account or app?', answer: 'No. The RSVP form opens in any browser. There is nothing to download and no login to create.' },
   { question: 'Can I ask custom questions?', answer: 'Yes. You can collect meal preferences, dietary needs, song requests, or anything else you want to know before the day.' },
@@ -63,6 +64,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/wedding-rsvp-website"
       eyebrow='Wedding RSVP Website'
       title='A wedding RSVP website without the complicated setup'
       intro='Collect replies, plus-one details, and guest confirmations through a custom digital invitation built around your wedding day, with a clear headcount you can trust.'

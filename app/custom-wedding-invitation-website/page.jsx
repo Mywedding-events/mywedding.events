@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/custom-wedding-invitation-website"
       eyebrow='Custom Wedding Invitation Website'
       title='A custom wedding invitation website for your story'
       intro='Share your ceremony details, reception location, RSVP form, guest links, music, and photo QR inside one elegant custom wedding invitation website.'

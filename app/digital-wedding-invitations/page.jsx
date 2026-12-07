@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/digital-wedding-invitations"
       eyebrow='Digital Wedding Invitations'
       title='Digital wedding invitations designed for modern couples'
       intro='Create an elegant digital wedding invitation with RSVP, custom guest links, maps, and music for one simple price, and add the $49 wedding photo QR code whenever you like.'

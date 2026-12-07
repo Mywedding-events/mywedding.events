@@ -2,7 +2,7 @@ import '../landing.css';
 import SeoLandingPage from '@/components/SeoLandingPage';
 
 export const metadata = {
-  title: 'Digital wedding invitation with RSVP tracking built in',
+  title: 'Digital Wedding Invitation with RSVP | Lebanon & Abroad',
   description: 'Send a custom digital wedding invitation where guests can view details, open the map, enjoy your music, and RSVP from their personalized link.',
   alternates: { canonical: '/digital-wedding-invitation-with-rsvp' },
   openGraph: {
@@ -52,6 +52,7 @@ const sections = [
 ];
 
 const faqs = [
+  { question: 'Can guests in Lebanon and abroad RSVP on WhatsApp?', answer: 'Yes. Share the invitation link on WhatsApp and every guest, whether in Lebanon or abroad, can open it and RSVP from their phone with nothing to install.' },
   { question: 'How do guests RSVP from the invitation?', answer: 'The RSVP form is built into the invitation. Guests open their personal link, read the details, and reply on the same page, no separate form or app.' },
   { question: 'Will replies be tied to each guest?', answer: 'Yes. Personalized links record each reply against the right name, including plus-ones and any questions you set.' },
   { question: 'Do I get notified of replies?', answer: 'Yes. You receive an email notification after each RSVP, and responses are organized in one place.' },
@@ -63,6 +64,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/digital-wedding-invitation-with-rsvp"
       eyebrow='Digital Wedding Invitation with RSVP'
       title='A digital wedding invitation with RSVP tracking built in'
       intro='Send a custom digital wedding invitation where guests can view the details, open the map, enjoy your music, and RSVP from their own personalized link.'

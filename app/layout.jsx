@@ -25,12 +25,22 @@ const OG_IMAGE = '/images/digital-wedding-invitation-phone-mockup.png';
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Digital Invitations with RSVP & Guest Photo QR for Every Occasion',
+    default: 'Digital Wedding Invitations with RSVP in Lebanon | My Day',
     template: '%s | My Day',
   },
   description:
-    'My Day creates beautiful digital invitations for weddings, engagements, Kateb Kteb, baptisms, birthdays, Awwal Erbene and more. One-time $99, unlimited invitees, RSVP management and custom guest links, plus a Guest Photo QR available separately for $49.',
+    'Lebanon’s digital wedding invitations with RSVP. Custom e-invites for weddings, engagements, Kateb Kteb and baptisms, shared on WhatsApp. One-time $99, unlimited guests, Guest Photo QR for $49.',
   keywords: [
+    'digital wedding invitation Lebanon',
+    'digital wedding invitations Lebanon',
+    'wedding invitation with RSVP Lebanon',
+    'online wedding invitation Lebanon',
+    'e-invitation Lebanon',
+    'wedding RSVP Lebanon',
+    'WhatsApp wedding invitation',
+    'wedding invitation Beirut',
+    'دعوة زفاف إلكترونية',
+    'دعوات أعراس لبنان',
     'digital invitation',
     'digital invitations',
     'online invitation',
@@ -59,24 +69,25 @@ export const metadata = {
     type: 'website',
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: 'My Day: Digital Invitations for Every Occasion',
+    title: 'My Day: Digital Wedding Invitations with RSVP in Lebanon',
     description:
-      'Beautifully crafted digital invitations for weddings, engagements, Kateb Kteb, baptisms, birthdays, Awwal Erbene and more. Unlimited invitees and RSVP management for one fair $99, with a Guest Photo QR available separately for $49.',
+      'Custom digital wedding invitations with RSVP for couples in Lebanon and the Lebanese diaspora. Shared on WhatsApp, unlimited guests, one-time $99. Guest Photo QR available for $49.',
     images: [
       {
         url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: 'A digital invitation shown on a phone held in hand',
+        width: 1072,
+        height: 1467,
+        alt: 'A digital wedding invitation with RSVP shown on a phone',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_LB',
+    alternateLocale: ['ar_LB'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'My Day: Digital Invitations for Every Occasion',
+    title: 'My Day: Digital Wedding Invitations with RSVP in Lebanon',
     description:
-      'Beautiful digital invitations for weddings, engagements, baptisms, birthdays and more. One-time $99, unlimited invitees, RSVP management. Guest Photo QR available for $49.',
+      'Custom digital wedding invitations with RSVP, shared on WhatsApp. Unlimited guests, one-time $99. Guest Photo QR available for $49.',
     images: [OG_IMAGE],
   },
   robots: {
@@ -98,6 +109,10 @@ export const metadata = {
     apple: '/images/fav_icon.png',
   },
   manifest: '/manifest.webmanifest',
+  other: {
+    'geo.region': 'LB',
+    'geo.placename': 'Lebanon',
+  },
   formatDetection: {
     email: false,
     telephone: false,
@@ -112,20 +127,36 @@ export const viewport = {
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#organization`,
   name: SITE_NAME,
+  alternateName: 'mywedding.events',
   url: SITE_URL,
-  logo: `${SITE_URL}/icon.svg`,
+  logo: `${SITE_URL}/images/fav_icon.png`,
+  image: `${SITE_URL}${OG_IMAGE}`,
+  telephone: '+961 78 822 978',
+  email: 'hello@mywedding.events',
+  priceRange: '$49 - $99',
+  currenciesAccepted: 'USD',
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'LB',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Lebanon' },
+    { '@type': 'City', name: 'Beirut' },
+  ],
+  knowsLanguage: ['en', 'ar', 'fr'],
   sameAs: [],
   description:
-    'Beautiful digital invitations for weddings, engagements, Kateb Kteb, baptisms, birthdays, Awwal Erbene and more, with RSVP management, plus a Guest Photo QR available separately for $49.',
+    'My Day designs digital wedding invitations with RSVP for couples in Lebanon and the Lebanese diaspora, as well as invitations for engagements, Kateb Kteb, baptisms, birthdays and Awwal Erbene, plus a Guest Photo QR for $49.',
   contactPoint: [
     {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       telephone: '+961-78-822-978',
-      availableLanguage: ['en'],
-      areaServed: 'Worldwide',
+      availableLanguage: ['English', 'Arabic', 'French'],
+      areaServed: 'LB',
     },
   ],
 };
@@ -135,8 +166,8 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: SITE_NAME,
   url: SITE_URL,
-  inLanguage: 'en',
-  publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  inLanguage: ['en', 'ar'],
+  publisher: { '@id': `${SITE_URL}/#organization` },
 };
 
 export default function RootLayout({ children }) {

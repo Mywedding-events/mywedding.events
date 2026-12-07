@@ -62,3 +62,14 @@
   .seo-feat-list { grid-template-columns: 1fr; }
   .seo-feat-list li:nth-child(2) { border-top: 1px solid var(--line); }
 }
+
+/* Related internal links */
+.landing-related h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.landing-related ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.landing-related a { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.landing-related a:hover { border-color: var(--accent-d); color: var(--accent-d); }
+
+/* Arabic (RTL) pages */
+.landing-page[dir='rtl'] { font-family: system-ui, 'Segoe UI', Tahoma, 'Noto Naskh Arabic', sans-serif; }
+.landing-page[dir='rtl'] h1, .landing-page[dir='rtl'] h2, .landing-page[dir='rtl'] h3 { font-family: inherit; letter-spacing: 0; line-height: 1.35; }
+.landing-page[dir='rtl'] .site-header, .landing-page[dir='rtl'] .site-footer { direction: ltr; }

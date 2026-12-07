@@ -63,6 +63,7 @@ const faqs = [
 export default function Page() {
   return (
     <SeoLandingPage
+      path="/wedding-photo-sharing-qr-code"
       eyebrow='Wedding Photo Sharing QR Code'
       title='A wedding photo sharing QR code for guest uploads'
       intro='Give guests one simple QR code to upload wedding photos and videos into a shared gallery, without asking anyone to download an app.'

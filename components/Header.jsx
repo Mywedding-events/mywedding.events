@@ -2,6 +2,8 @@ import Link from 'next/link';
 
 const NAV_ITEMS = [
   { href: '/digital-wedding-invitation', label: 'Digital Invitation', key: 'invitation' },
+  { href: '/digital-wedding-invitation-with-rsvp', label: 'With RSVP', key: 'rsvp' },
+  { href: '/digital-wedding-invitations-lebanon', label: 'Lebanon', key: 'lebanon' },
   { href: '/wedding-photo-qr-code', label: 'Guest Photo QR', key: 'photo-qr' },
 ];
 
@@ -16,7 +18,7 @@ export default function Header({ active, centered = false, withBrand = true }) {
           </span>
         </Link>
       )}
-      <nav className="nav">
+      <nav className="nav" aria-label="Primary navigation">
         {NAV_ITEMS.map((item) => {
           const isActive = active === item.key;
           const tag = item.tag && (
@@ -35,6 +37,7 @@ export default function Header({ active, centered = false, withBrand = true }) {
               key={item.key}
               className={'nav-link' + (isActive ? ' is-active' : '')}
               href={item.href}
+              aria-current={isActive ? 'page' : undefined}
             >
               <span className="nav-label">{item.label}</span>
               {tag}

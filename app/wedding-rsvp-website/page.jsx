@@ -1,81 +1,125 @@
 import '../landing.css';
 import SeoLandingPage from '@/components/SeoLandingPage';
+import { buildPageMetadata, buildServiceJsonLd } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Wedding RSVP Website for Weddings in Lebanon',
-  description: 'Collect replies, plus-one details, and guest confirmations through a custom digital invitation built around your wedding day.',
-  alternates: { canonical: '/wedding-rsvp-website' },
-  openGraph: {
-    url: '/wedding-rsvp-website',
-    title: 'A wedding RSVP website without the complicated setup',
-    description: 'Collect replies, plus-one details, and guest confirmations through a custom digital invitation built around your wedding day.',
-  },
-};
+const PATH = '/wedding-rsvp-website';
+const TITLE = 'Wedding RSVP Website for Couples in Lebanon | My Day';
+const DESCRIPTION =
+  'Track wedding RSVPs effortlessly in Lebanon and abroad. Personal WhatsApp links, family seat counts, meal notes & instant email alerts for a one-time $99.';
+
+export const metadata = buildPageMetadata({
+  path: PATH,
+  title: TITLE,
+  absoluteTitle: true,
+  description: DESCRIPTION,
+  keywords: [
+    'wedding RSVP website Lebanon',
+    'digital wedding invitation with RSVP',
+    'WhatsApp wedding RSVP Lebanon',
+    'wedding guest headcount tracker Lebanon',
+    'Lebanese wedding RSVP site',
+    'online wedding RSVP Beirut',
+  ],
+  image: '/images/invitation-phone-new.png',
+  imageWidth: 1072,
+  imageHeight: 1467,
+  imageAlt: 'A wedding RSVP website displayed on a smartphone for couples in Lebanon',
+});
 
 const highlights = [
-  { title: 'Yes / no replies in one dashboard', desc: 'See your headcount update as guests respond' },
-  { title: 'Plus-one and guest details', desc: 'Know exactly who each guest is bringing' },
-  { title: 'Custom RSVP questions', desc: 'Ask about meal choice, allergies, or song requests' },
-  { title: 'Email notification after each reply', desc: 'A gentle alert the moment someone responds' },
-  { title: 'A personal link per guest', desc: 'Replies are tied to the right name automatically' },
-  { title: 'No app, no logins for guests', desc: 'They simply tap their link and confirm' },
+  { title: 'Live yes / no headcount in one place', desc: 'Watch confirmed seats update as Lebanese & diaspora guests reply' },
+  { title: 'Family seat counts & plus-ones', desc: 'Assign exact seats per household so seating charts stay stress-free' },
+  { title: 'Custom RSVP questions', desc: 'Ask about ceremony vs. dinner, dietary needs, or travel dates' },
+  { title: 'Email alert after every reply', desc: 'Get notified the moment each guest or family responds' },
+  { title: 'Personal WhatsApp link per guest', desc: 'Replies tie automatically to the right name without logins' },
+  { title: 'Included in your $99 invitation', desc: 'No monthly software fees and no per-guest RSVP charges' },
 ];
 
 const sections = [
   {
     eyebrow: 'The problem',
-    heading: 'Chasing replies across texts and group chats is exhausting',
+    heading: 'Chasing 300+ RSVPs across WhatsApp chats and phone calls is exhausting',
     paragraphs: [
-      'Most couples end up tracking RSVPs across WhatsApp messages, a spreadsheet, and a few phone calls, and still lose count the week before the wedding. Plus-ones get missed and meal numbers are a guess.',
-      'A dedicated wedding RSVP website pulls every reply into one place, so your headcount is always current and you are never reconstructing it from scattered messages.',
+      'Most brides and grooms in Lebanon end up tracking wedding RSVPs across family WhatsApp groups, voice notes, a messy spreadsheet, and last-minute calls from parents—and still guess final table counts the week of the wedding.',
+      'A dedicated wedding RSVP website pulls every reply into one clean list, so your headcount for the venue, wedding planner, and caterer is always accurate.',
     ],
     items: null,
   },
   {
     eyebrow: 'How RSVP works',
-    heading: 'Each guest gets a link, you get a clear headcount',
+    heading: 'Each guest or family gets a link; you get a clear headcount',
     paragraphs: [
-      'Your RSVP form lives inside your custom digital invitation. Each guest opens their personal link, confirms whether they are coming, adds their plus-one, and answers any questions you have set, such as meal preference.',
-      'Every response is recorded against that guest, and you receive an email notification with each reply, no spreadsheet to maintain and no replies slipping through the cracks.',
+      'Your RSVP form lives inside your custom digital wedding invitation in English, Arabic, or French. Each guest taps their WhatsApp link, confirms attendance, indicates how many family members or plus-ones are coming, and answers any questions you set.',
+      'Every response saves against their name and sends you an email notification—no separate tool, no app download, and no replies slipping through the cracks.',
     ],
     items: null,
   },
   {
     eyebrow: 'One fair price',
-    heading: 'RSVP is included, not a paid add-on',
+    heading: 'RSVP tracking is included—never a paid add-on',
     paragraphs: [
-      'RSVP management, custom questions, and email notifications all come with your one-time $99 invitation. There is no per-guest charge, so it costs the same whether you invite fifty guests or five hundred.',
-      'Message us on WhatsApp with your guest questions and we will set up your RSVP flow.',
+      'Full RSVP management, personalized links, custom questions, and email notifications are included with your one-time $99 digital wedding invitation for unlimited guests.',
+      'Message us on WhatsApp with your wedding details and the questions you want to ask, and we will build your RSVP flow.',
     ],
     items: null,
   },
 ];
 
 const faqs = [
-  { question: 'Can guests in Lebanon and abroad RSVP on WhatsApp?', answer: 'Yes. Share the invitation link on WhatsApp and every guest, whether in Lebanon or abroad, can open it and RSVP from their phone with nothing to install.' },
-  { question: 'How do guests RSVP?', answer: 'Each guest opens their personalized invitation link and confirms in a couple of taps, including their plus-one and answers to any questions you set, like meal choice.' },
-  { question: 'Do guests need an account or app?', answer: 'No. The RSVP form opens in any browser. There is nothing to download and no login to create.' },
-  { question: 'Can I ask custom questions?', answer: 'Yes. You can collect meal preferences, dietary needs, song requests, or anything else you want to know before the day.' },
-  { question: 'Will I be notified when someone replies?', answer: 'Yes. You receive an email notification after each RSVP, and replies are organized by guest in one place.' },
-  { question: 'Can guests change their reply?', answer: 'Yes. Guests can update their response if their plans change, so your headcount stays accurate.' },
-  { question: 'Is RSVP an extra cost?', answer: 'No. RSVP management is included in the one-time $99 digital invitation, with no per-guest fees.' },
+  {
+    question: 'Can guests in Lebanon and abroad RSVP directly from WhatsApp?',
+    answer:
+      'Yes. Share each personalized link on WhatsApp and guests anywhere—in Beirut, across Lebanon, or abroad—tap once to open the invitation and confirm in their browser.',
+  },
+  {
+    question: 'Can we set how many seats a family or couple is invited for?',
+    answer:
+      'Yes. Each personalized link can specify the invited household name and seat count so you always know exact attendance per family.',
+  },
+  {
+    question: 'Do guests need to download an app or create an account?',
+    answer: 'No. The RSVP website opens cleanly in Safari, Chrome, or any mobile browser with zero sign-up.',
+  },
+  {
+    question: 'Can the RSVP form be in Arabic, English, or French?',
+    answer: 'Yes. We write your invitation and RSVP questions in English, Arabic, French, or a bilingual layout.',
+  },
+  {
+    question: 'Will I be notified when someone replies?',
+    answer: 'Yes. You receive an email notification after each RSVP, and every response stays organized by guest.',
+  },
+  {
+    question: 'Is RSVP an extra cost on top of the digital invitation?',
+    answer: 'No. RSVP management is included in the one-time $99 USD digital invitation with unlimited guests.',
+  },
 ];
+
+const serviceJsonLd = buildServiceJsonLd({
+  name: 'Wedding RSVP Website for Couples in Lebanon',
+  serviceType: 'Wedding RSVP Management',
+  path: PATH,
+  description: DESCRIPTION,
+});
 
 export default function Page() {
   return (
     <SeoLandingPage
-      path="/wedding-rsvp-website"
-      eyebrow='Wedding RSVP Website'
-      title='A wedding RSVP website without the complicated setup'
-      intro='Collect replies, plus-one details, and guest confirmations through a custom digital invitation built around your wedding day, with a clear headcount you can trust.'
-      heroImage='/images/invitation-phone-new.png'
-      heroImageAlt='A wedding RSVP form open on a phone showing reply and plus-one options'
+      path={PATH}
+      activeNav="rsvp"
+      breadcrumbName="Wedding RSVP Website"
+      eyebrow="Wedding RSVP Website · Lebanon"
+      title="A wedding RSVP website built for Lebanese guest lists"
+      intro="Collect confirmations, family seat counts, and plus-one details through a custom digital wedding invitation shared on WhatsApp—giving you a headcount you can trust."
+      heroImage="/images/invitation-phone-new.png"
+      heroImageAlt="A wedding RSVP website open on a phone showing guest reply and plus-one options"
+      secondaryCta={{ label: 'Digital invitation with RSVP', href: '/digital-wedding-invitation-with-rsvp' }}
       highlights={highlights}
-      highlightsTitle='Everything you need to manage replies'
+      highlightsTitle="Everything you need to manage wedding replies"
       sections={sections}
       faqs={faqs}
-      faqLead='RSVP management, custom questions, and email notifications are all included in your custom digital wedding invitation.'
-      ctaText='Tell us the questions you want to ask your guests on WhatsApp and we’ll build your RSVP flow into a custom digital invitation, included for one fair price.'
+      faqLead="RSVP management, personalized links, and email alerts are all included in your $99 custom digital wedding invitation."
+      ctaText="Tell us the questions you want to ask your wedding guests on WhatsApp and we’ll build your RSVP website into a custom digital invitation for a one-time $99."
+      extraJsonLd={[serviceJsonLd]}
     />
   );
 }

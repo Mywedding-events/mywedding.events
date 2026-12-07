@@ -1,7 +1,7 @@
 {
-  "name": "My Day: Digital Invitations for Every Occasion",
+  "name": "My Day: Digital Wedding Invitations with RSVP in Lebanon",
   "short_name": "My Day",
-  "description": "Beautiful digital invitations for weddings, engagements, baptisms, birthdays and more, with RSVP management for a one-time $99, unlimited invitees. Guest Photo QR available separately for $49.",
+  "description": "Custom digital wedding invitations with RSVP for Lebanese brides and grooms, shared on WhatsApp in English, Arabic or French. One-time $99, unlimited guests.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,5 +1,14 @@
 import './globals.css';
 import { Cormorant_Garamond, Jost } from 'next/font/google';
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_WIDTH,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_ALT,
+  LEBANON_REGIONS,
+} from '@/lib/seo';
 
 // Site-wide typography, the only two fonts the design uses:
 //   serif (Cormorant Garamond) for headings & display, sans (Jost) for body & UI.
@@ -18,10 +27,6 @@ const sans = Jost({
   display: 'swap',
 });
 
-const SITE_URL = 'https://mywedding.events';
-const SITE_NAME = 'My Day';
-const OG_IMAGE = '/images/digital-wedding-invitation-phone-mockup.png';
-
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -29,66 +34,60 @@ export const metadata = {
     template: '%s | My Day',
   },
   description:
-    'Lebanon’s digital wedding invitations with RSVP. Custom e-invites for weddings, engagements, Kateb Kteb and baptisms, shared on WhatsApp. One-time $99, unlimited guests, Guest Photo QR for $49.',
+    'Custom digital wedding invitations with RSVP for Lebanese brides and grooms. Share on WhatsApp in English, Arabic or French. One-time $99, unlimited guests.',
   keywords: [
-    'digital wedding invitation Lebanon',
     'digital wedding invitations Lebanon',
-    'wedding invitation with RSVP Lebanon',
-    'online wedding invitation Lebanon',
-    'e-invitation Lebanon',
-    'wedding RSVP Lebanon',
-    'WhatsApp wedding invitation',
-    'wedding invitation Beirut',
-    'دعوة زفاف إلكترونية',
-    'دعوات أعراس لبنان',
-    'digital invitation',
-    'digital invitations',
-    'online invitation',
-    'e-invite',
-    'wedding invitation',
-    'engagement invitation',
-    'Kateb Kteb invitation',
-    'baptism invitation',
-    'birthday invitation',
-    'Awwal Erbene invitation',
-    'invitation with RSVP',
-    'custom digital invitation',
-    'guest photo QR',
-    'invitation website',
-    'paperless invitation',
+    'digital wedding invitation with RSVP',
+    'digital wedding invitation with RSVP Lebanon',
+    'digital wedding invitations Beirut',
+    'Lebanese wedding invitations',
+    'WhatsApp wedding invitation Lebanon',
+    'wedding RSVP website Lebanon',
+    'online wedding invitations Lebanon',
+    'e-invitation wedding Lebanon',
+    'Kateb Kteb digital invitation',
+    'دعوة زفاف إلكترونية مع تأكيد الحضور',
+    'دعوات زفاف إلكترونية لبنان',
+    'كرت عرس الكتروني لبنان',
+    'guest photo QR wedding Lebanon',
   ],
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME, url: SITE_URL }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  category: 'Events',
+  category: 'Weddings & Events',
   alternates: {
     canonical: '/',
+    languages: {
+      'en-LB': '/',
+      'ar-LB': '/ar/digital-wedding-invitations-lebanon',
+      'x-default': '/',
+    },
   },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
     url: SITE_URL,
-    title: 'My Day: Digital Wedding Invitations with RSVP in Lebanon',
+    title: 'Digital Wedding Invitations with RSVP in Lebanon | My Day',
     description:
-      'Custom digital wedding invitations with RSVP for couples in Lebanon and the Lebanese diaspora. Shared on WhatsApp, unlimited guests, one-time $99. Guest Photo QR available for $49.',
+      'Custom digital wedding invitations with RSVP for Lebanese brides and grooms. Share on WhatsApp in English, Arabic or French. One-time $99, unlimited guests.',
     images: [
       {
-        url: OG_IMAGE,
-        width: 1072,
-        height: 1467,
-        alt: 'A digital wedding invitation with RSVP shown on a phone',
+        url: DEFAULT_OG_IMAGE,
+        width: DEFAULT_OG_IMAGE_WIDTH,
+        height: DEFAULT_OG_IMAGE_HEIGHT,
+        alt: DEFAULT_OG_IMAGE_ALT,
       },
     ],
     locale: 'en_LB',
-    alternateLocale: ['ar_LB'],
+    alternateLocale: ['ar_LB', 'fr_LB'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'My Day: Digital Wedding Invitations with RSVP in Lebanon',
+    title: 'Digital Wedding Invitations with RSVP in Lebanon | My Day',
     description:
-      'Custom digital wedding invitations with RSVP, shared on WhatsApp. Unlimited guests, one-time $99. Guest Photo QR available for $49.',
-    images: [OG_IMAGE],
+      'Custom digital wedding invitations with RSVP for Lebanese brides and grooms, shared on WhatsApp. One-time $99, unlimited guests.',
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -102,16 +101,15 @@ export const metadata = {
     },
   },
   icons: {
-    icon: [
-      { url: '/images/fav_icon.png', type: 'image/png', sizes: '40x40' },
-    ],
+    icon: [{ url: '/images/fav_icon.png', type: 'image/png', sizes: '40x40' }],
     shortcut: '/images/fav_icon.png',
     apple: '/images/fav_icon.png',
   },
   manifest: '/manifest.webmanifest',
   other: {
     'geo.region': 'LB',
-    'geo.placename': 'Lebanon',
+    'geo.placename': 'Beirut, Lebanon',
+    'ICBM': '33.8938, 35.5018',
   },
   formatDetection: {
     email: false,
@@ -122,7 +120,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1.0,
-  themeColor: '#ffffff',
+  themeColor: '#FFFDF8',
 };
 
 const organizationJsonLd = {
@@ -133,23 +131,58 @@ const organizationJsonLd = {
   alternateName: 'mywedding.events',
   url: SITE_URL,
   logo: `${SITE_URL}/images/fav_icon.png`,
-  image: `${SITE_URL}${OG_IMAGE}`,
+  image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
   telephone: '+961 78 822 978',
   email: 'hello@mywedding.events',
   priceRange: '$49 - $99',
   currenciesAccepted: 'USD',
   address: {
     '@type': 'PostalAddress',
+    addressLocality: 'Beirut',
     addressCountry: 'LB',
   },
-  areaServed: [
-    { '@type': 'Country', name: 'Lebanon' },
-    { '@type': 'City', name: 'Beirut' },
-  ],
+  areaServed: LEBANON_REGIONS,
   knowsLanguage: ['en', 'ar', 'fr'],
-  sameAs: [],
+  knowsAbout: [
+    'Digital wedding invitations in Lebanon',
+    'Digital wedding invitation with RSVP tracking',
+    'WhatsApp wedding invitations',
+    'Bilingual Arabic, English, and French wedding invitations',
+    'Kateb Kteb and Lebanese engagement invitations',
+    'Wedding Guest Photo QR code galleries',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Digital Wedding Invitations & Event Tools',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom Digital Wedding Invitation with RSVP',
+          description:
+            'Custom-designed digital wedding invitation for Lebanese brides and grooms with built-in RSVP tracking, personalized guest links, venue maps, and music.',
+          url: `${SITE_URL}/digital-wedding-invitation`,
+        },
+        price: '99',
+        priceCurrency: 'USD',
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Wedding Guest Photo QR Gallery',
+          description:
+            'Table QR code so wedding guests scan and upload photos and videos directly into one shared gallery with no app.',
+          url: `${SITE_URL}/wedding-photo-qr-code`,
+        },
+        price: '49',
+        priceCurrency: 'USD',
+      },
+    ],
+  },
   description:
-    'My Day designs digital wedding invitations with RSVP for couples in Lebanon and the Lebanese diaspora, as well as invitations for engagements, Kateb Kteb, baptisms, birthdays and Awwal Erbene, plus a Guest Photo QR for $49.',
+    'My Day designs custom digital wedding invitations with RSVP for Lebanese brides and grooms in Lebanon and the diaspora, shared on WhatsApp in English, Arabic or French, plus Guest Photo QR galleries.',
   contactPoint: [
     {
       '@type': 'ContactPoint',
@@ -164,9 +197,11 @@ const organizationJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
+  alternateName: 'mywedding.events',
   url: SITE_URL,
-  inLanguage: ['en', 'ar'],
+  inLanguage: ['en-LB', 'ar-LB'],
   publisher: { '@id': `${SITE_URL}/#organization` },
 };
 

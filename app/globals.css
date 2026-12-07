@@ -252,9 +252,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; }
 @media (max-width: 680px) {
   /* Keep the real, tappable links legible; drop the non-clickable
      "Coming Soon" teasers that would otherwise overflow the bar. */
-  .nav { gap: 18px; }
+  .site-header { padding: 0 14px; }
+  .nav { gap: 12px; flex-wrap: nowrap; }
   .nav-link.is-disabled { display: none; }
-  .nav-link { padding: 6px 0; }
+  .nav-link { padding: 6px 0; font-size: 0.72rem; }
   .nav-tag { font-size: 0.5rem; }
 }
 

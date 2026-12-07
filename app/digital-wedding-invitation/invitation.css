@@ -108,3 +108,31 @@
 @media (max-width: 760px) {
   .faq-list { grid-template-columns: 1fr; }
 }
+
+.invitation-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.invitation-breadcrumb a { color: var(--ink-soft); }
+.invitation-breadcrumb a:hover { color: var(--accent-d); }
+
+.related-band { background: var(--paper); border-bottom: 1px solid var(--line); }
+.related-band h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.related-band ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.related-band a {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 0.94rem;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.related-band a:hover { border-color: var(--accent-d); color: var(--accent-d); }
+

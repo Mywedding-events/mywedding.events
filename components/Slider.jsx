@@ -90,7 +90,6 @@ export default function Slider() {
               </ul>
               <div className="actions anim d4">
                 <Link className="btn btn--accent" href="/digital-wedding-invitation">Create your invitation</Link>
-                <Link className="btn btn--ghost" href="/wedding-photo-qr-code">Guest Photo QR</Link>
                 <WhatsAppButton />
               </div>
             </div>

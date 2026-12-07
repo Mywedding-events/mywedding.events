@@ -4,6 +4,13 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const TOTAL = 3;
+const WHATSAPP = 'https://wa.me/96178822978';
+
+function WhatsAppButton() {
+  return (
+    <a className="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener noreferrer">Contact us on WhatsApp <span aria-hidden="true">↗</span></a>
+  );
+}
 
 export default function Slider() {
   const [i, setI] = useState(0);
@@ -84,6 +91,7 @@ export default function Slider() {
               <div className="actions anim d4">
                 <Link className="btn btn--accent" href="/digital-wedding-invitation">Create your invitation</Link>
                 <Link className="btn btn--ghost" href="/wedding-photo-qr-code">Guest Photo QR</Link>
+                <WhatsAppButton />
               </div>
             </div>
           </div>
@@ -108,6 +116,7 @@ export default function Slider() {
               </ul>
               <div className="actions anim d4">
                 <Link className="btn" href="/digital-wedding-invitation">See everything included</Link>
+                <WhatsAppButton />
               </div>
             </div>
           </div>
@@ -124,6 +133,7 @@ export default function Slider() {
               <p className="sub anim d3">One little QR code on each table. Guests scan, upload the moments they captured, and your whole shared photo gallery fills itself, no apps, no chasing, one flat $49.</p>
               <div className="actions anim d4">
                 <Link className="btn btn--accent" href="/wedding-photo-qr-code">How it works</Link>
+                <WhatsAppButton />
               </div>
             </div>
           </div>
